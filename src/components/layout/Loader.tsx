@@ -18,15 +18,19 @@ const noise = (i: number) => {
  * the wordmark types in, then the cover dissolves into pixels. Shown once per session.
  */
 export function Loader() {
-  const [phase, setPhase] = useState<"off" | "in" | "out">("off");
+  // Server-rendered as "in" so the cover is there from the very first paint (no flash of the hero).
+  // Returning visitors are hidden before paint by the inline script in the layout (html[data-intro=skip]).
+  const [phase, setPhase] = useState<"off" | "in" | "out">("in");
 
   useEffect(() => {
     const seen = sessionStorage.getItem("pv-intro");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (seen || reduce) return;
-    // sessionStorage is only readable on the client, so the intro is switched on after mount.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPhase("in");
+    if (seen || reduce) {
+      // sessionStorage is only readable on the client, so the decision to skip is made after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPhase("off");
+      return;
+    }
     document.documentElement.style.overflow = "hidden";
     const t1 = window.setTimeout(() => setPhase("out"), 1900);
     const t2 = window.setTimeout(() => {
@@ -45,7 +49,7 @@ export function Loader() {
   const out = phase === "out";
 
   return (
-    <div className="fixed inset-0 z-[200]" aria-hidden>
+    <div className="pv-intro fixed inset-0 z-[200]" aria-hidden>
       {/* Pixel cover */}
       <div className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)`, gridTemplateRows: `repeat(${ROWS}, 1fr)` }}>
         {Array.from({ length: COLS * ROWS }, (_, i) => (

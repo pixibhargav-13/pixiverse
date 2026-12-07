@@ -201,3 +201,8 @@ html.lenis, html.lenis body { height: auto; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Intro cover: hidden before paint for returning visitors; failsafe if scripts never run. */
+html[data-intro="skip"] .pv-intro { display: none; }
+.pv-intro { animation: pv-intro-failsafe 0s linear 5s forwards; }
+@keyframes pv-intro-failsafe { to { visibility: hidden; } }

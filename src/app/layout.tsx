@@ -57,14 +57,19 @@ const orgJsonLd = {
   sameAs: [site.social.linkedin],
 };
 
+const introScript = `try{if(sessionStorage.getItem("pv-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="skip"}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${sans.variable} ${geistMono.variable} ${pixel.variable} antialiased`}
     >
       <body className="min-h-dvh bg-paper text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        {/* Runs before first paint: skip the intro cover for returning visitors and reduced motion. */}
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <Loader />
         <SmoothScroll />
         <Navbar />
