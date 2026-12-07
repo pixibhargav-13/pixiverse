@@ -2,7 +2,8 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { QrCode } from "lucide-react";
+import { Check, GitBranch, QrCode } from "lucide-react";
+import { CodeCard } from "@/components/screens/CodeCard";
 import { Screen } from "@/components/screens/Screen";
 import { shots } from "@/lib/screens";
 import { ButtonLink } from "@/components/ui/Button";
@@ -69,6 +70,13 @@ export function Hero() {
   );
 }
 
+const pipeline = [
+  ["Build", "38s"],
+  ["Tests", "412 passed"],
+  ["Security scan", "0 issues"],
+  ["Deploy to production", "live"],
+] as const;
+
 function HeroVisual() {
   const reduce = useReducedMotion();
   const card = (delay: number) => ({
@@ -77,40 +85,38 @@ function HeroVisual() {
     transition: { duration: 1.1, ease, delay },
   });
   return (
-    <div className="relative mx-auto h-[420px] w-full sm:h-[520px] lg:h-[560px]" aria-hidden>
-      <motion.div {...card(0.35)} className="absolute top-4 left-0 w-[150%] sm:w-[125%] lg:left-4 lg:w-[150%]">
-        <Screen shot={shots["edc-dashboard"]} />
+    <div className="relative mx-auto h-[440px] w-full sm:h-[520px] lg:h-[560px]" aria-hidden>
+      <motion.div {...card(0.35)} className="absolute top-6 left-0 w-[92%] sm:w-[80%] lg:w-[96%]">
+        <CodeCard snippet="consent" />
       </motion.div>
 
-      <motion.div {...card(0.6)} className="absolute top-[30%] right-[2%] w-[38%] sm:w-[30%] lg:top-[24%] lg:right-auto lg:left-[52%] lg:w-[42%]">
-        <Screen shot={shots["tag2-alert"]} />
+      <motion.div {...card(0.6)} className="absolute top-[22%] right-0 w-[40%] sm:w-[32%] lg:w-[40%]">
+        <Screen shot={shots["st-owner-alert"]} />
       </motion.div>
 
-      <motion.div {...card(0.8)} className="absolute bottom-6 left-0 w-56 animate-float rounded-2xl border border-line bg-surface p-4 shadow-xl sm:bottom-10">
+      <motion.div {...card(0.8)} className="absolute bottom-2 left-0 w-60 animate-float rounded-2xl border border-line bg-surface p-4 shadow-xl sm:bottom-8 sm:w-64">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-faint">Platform health</p>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-mint/10 px-2 py-0.5 text-[10px] text-[#0b7a59]">
-            <span className="h-1.5 w-1.5 rounded-full bg-mint" /> Normal
-          </span>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-faint">main · deploy #482</p>
+          <GitBranch className="h-3.5 w-3.5 text-faint" />
         </div>
-        <svg viewBox="0 0 300 70" className="mt-3 h-12 w-full">
-          <motion.path
-            d="M0 55 C 30 48, 50 52, 80 40 S 130 32, 160 35 S 210 16, 240 21 S 280 10, 300 8"
-            fill="none" stroke="#2F5BFF" strokeWidth="3" strokeLinecap="round"
-            initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2, ease, delay: 1 }}
-          />
-        </svg>
-        <div className="mt-2 grid grid-cols-3 gap-1.5 text-center">
-          {[["p95", "182ms"], ["Uptime", "99.9%"], ["Errors", "0.02%"]].map(([k, v]) => (
-            <div key={k} className="rounded-lg bg-sunken py-1.5">
-              <p className="text-[9px] text-faint">{k}</p>
-              <p className="text-xs font-semibold">{v}</p>
-            </div>
+        <ul className="mt-3 space-y-2">
+          {pipeline.map(([label, meta], i) => (
+            <motion.li
+              key={label}
+              className="flex items-center gap-2.5 text-xs"
+              initial={reduce ? false : { opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, ease, delay: 1.1 + i * 0.25 }}
+            >
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-mint text-white"><Check className="h-2.5 w-2.5" strokeWidth={3} /></span>
+              <span className="font-medium">{label}</span>
+              <span className="ml-auto text-muted">{meta}</span>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </motion.div>
 
-      <motion.div {...card(0.95)} className="absolute top-0 right-[4%] hidden animate-float items-center gap-2.5 rounded-full border border-line bg-surface py-2 pr-4 pl-2 text-xs shadow-lg [animation-delay:1.5s] sm:flex lg:right-auto lg:left-[70%]">
+      <motion.div {...card(0.95)} className="absolute top-0 right-[4%] hidden animate-float items-center gap-2.5 rounded-full border border-line bg-surface py-2 pr-4 pl-2 text-xs shadow-lg [animation-delay:1.5s] sm:flex lg:right-[2%]">
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-white"><QrCode className="h-3.5 w-3.5" /></span>
         <span className="whitespace-nowrap"><span className="font-medium">Tag scanned</span> <span className="text-muted">· owner alerted</span></span>
       </motion.div>

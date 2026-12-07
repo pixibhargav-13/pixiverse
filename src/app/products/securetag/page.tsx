@@ -79,13 +79,13 @@ export default function SecureTagPage() {
 
       <section className="container-x pb-24 md:pb-32">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] border border-line bg-[#e8f5ef] px-4 pt-10 sm:px-10 md:pt-16">
+          <div className="relative overflow-hidden rounded-[32px] border border-line bg-[#eeeefb] px-4 pt-10 sm:px-10 md:pt-16">
             <div className="absolute inset-0 dot-bg opacity-70" />
-            <Screen shot={shots["tag2-web"]} className="relative mx-auto hidden w-[78%] md:block" />
+            <Screen shot={shots["st-dashboard"]} className="relative mx-auto hidden w-[78%] md:block" />
             <div className="relative mx-auto flex max-w-4xl items-end justify-center gap-3 sm:gap-6 md:-mt-[30%]">
-              <Screen shot={shots["tag1-scan"]} className="w-[31%] max-w-[250px] translate-y-[8%]" />
-              <Screen shot={shots["tag2-alert"]} className="w-[34%] max-w-[270px]" />
-              <Screen shot={shots["tag2-chat"]} className="w-[31%] max-w-[250px] translate-y-[8%]" />
+              <Screen shot={shots["st-scan-reason"]} className="w-[31%] max-w-[250px] translate-y-[8%]" />
+              <Screen shot={shots["st-owner-alert"]} className="w-[34%] max-w-[270px]" />
+              <Screen shot={shots["st-contact-shared"]} className="w-[31%] max-w-[250px] translate-y-[8%]" />
             </div>
           </div>
         </Reveal>
@@ -152,8 +152,8 @@ export default function SecureTagPage() {
         <SectionHeader eyebrow="Product tour" title="Every screen, from scan" em="to safe return." lead="Hover the numbered points to see how each screen protects the owner while still getting the finder an answer." />
         <Reveal className="mt-14">
           <ScreenGallery
-            tint="#e8f5ef"
-            shots={[shots["tag2-alert"], shots["tag2-chat"], shots["tag2-web"], shots["tag1-scan"], shots["tag1-owner"], shots["tag1-admin"]]}
+            tint="#eeeefb"
+            shots={(["st-scan-reason", "st-owner-alert", "st-accept", "st-contact-shared", "st-accident-alert", "st-lost-finder", "st-dashboard", "st-landing-sos"] as const).map((id) => shots[id])}
           />
         </Reveal>
       </section>
@@ -197,7 +197,7 @@ export default function SecureTagPage() {
         </div>
       </section>
 
-      <CtaSection title="Have a product idea" em="like this?" body="We build our own products the same way we build yours: small senior team, weekly demos, and security from the first sprint." />
+      <CtaSection title="Have a product idea" em="like this?" body="We build our own products the same way we build yours: a senior team, weekly demos, and security from the first sprint." />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -7,6 +8,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 import { Showcase } from "@/components/screens/Showcase";
 import { ScreenGallery } from "@/components/screens/ScreenGallery";
 import { getShots } from "@/lib/screens";
+import { cn } from "@/lib/utils";
 import { Chips } from "@/components/ui/Primitives";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { caseStudies, getCase, getService, site } from "@/lib/content";
@@ -33,6 +35,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const next = caseStudies[(idx + 1) % caseStudies.length];
   const isSecureTag = c.slug.startsWith("securetag");
   const gallery = getShots(c.slug);
+  const photos = gallery?.photos ?? [];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -107,6 +110,24 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             </Reveal>
           </div>
           <Reveal><ScreenGallery shots={gallery.shots} tint={gallery.tint} /></Reveal>
+        </section>
+      )}
+
+      {photos.length > 0 && (
+        <section className="container-x pb-24 md:pb-32">
+          <Reveal className="mb-8 flex items-end justify-between gap-6">
+            <h2 className="h3">{isSecureTag ? "The tag in the real world" : "Where the work happens"}</h2>
+          </Reveal>
+          <Stagger className={cn("grid grid-cols-2 gap-3 md:gap-4", photos.length >= 5 ? "md:grid-cols-4" : "md:grid-cols-2")}>
+            {photos.map((p, i) => (
+              <StaggerItem key={p.src} className={i === 0 && photos.length >= 5 ? "col-span-2 row-span-2" : undefined}>
+                <figure className="group relative h-full min-h-[180px] overflow-hidden rounded-[20px] border border-line bg-sunken md:min-h-[260px]">
+                  <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} className={p.contain ? "object-contain p-6" : "object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"} />
+                  <figcaption className="absolute inset-x-3 bottom-3 rounded-full bg-white/90 px-3 py-1.5 text-xs text-ink-2 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">{p.alt}</figcaption>
+                </figure>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </section>
       )}
 

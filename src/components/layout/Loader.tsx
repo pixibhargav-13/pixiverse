@@ -2,12 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { markPaths, wordPaths } from "@/components/ui/logo-paths";
 
 const ease = [0.19, 1, 0.22, 1] as const;
+const COLS = 12;
+const ROWS = 8;
+/** Deterministic 0..1 noise so the dissolve pattern is the same on every visit. */
+const noise = (i: number) => {
+  const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  return Math.round((x - Math.floor(x)) * 1000) / 1000;
+};
 
-/** First-visit intro: logo tiles assemble, then the cover lifts. Shown once per session. */
+/**
+ * First-visit intro. The pixel mark assembles cell by cell (P I X / I V E / R S E),
+ * the wordmark types in, then the cover dissolves into pixels. Shown once per session.
+ */
 export function Loader() {
-  const [show, setShow] = useState(false);
+  const [phase, setPhase] = useState<"off" | "in" | "out">("off");
 
   useEffect(() => {
     const seen = sessionStorage.getItem("pv-intro");
@@ -15,42 +26,80 @@ export function Loader() {
     if (seen || reduce) return;
     // sessionStorage is only readable on the client, so the intro is switched on after mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setShow(true);
-    const t = window.setTimeout(() => {
+    setPhase("in");
+    document.documentElement.style.overflow = "hidden";
+    const t1 = window.setTimeout(() => setPhase("out"), 1900);
+    const t2 = window.setTimeout(() => {
       sessionStorage.setItem("pv-intro", "1");
-      setShow(false);
-    }, 1250);
-    return () => window.clearTimeout(t);
+      document.documentElement.style.overflow = "";
+      setPhase("off");
+    }, 2900);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      document.documentElement.style.overflow = "";
+    };
   }, []);
 
+  if (phase === "off") return null;
+  const out = phase === "out";
+
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-paper"
-          exit={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.9, ease }}
-          aria-hidden
-        >
-          <div className="flex items-center gap-4">
-            <svg viewBox="0 0 32 32" className="h-14 w-14">
-              <motion.rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1116" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.6, ease }} style={{ originX: "50%", originY: "50%" }} />
-              {[
-                { x: 8, y: 8, fill: "#FFFFFF", o: 1 },
-                { x: 17, y: 8, fill: "#2F5BFF", o: 1 },
-                { x: 8, y: 17, fill: "#FFFFFF", o: 0.55 },
-              ].map((r, i) => (
-                <motion.rect key={i} x={r.x} y={r.y} width="7" height="7" rx="2" fill={r.fill} initial={{ opacity: 0, y: 4 }} animate={{ opacity: r.o, y: 0 }} transition={{ delay: 0.25 + i * 0.1, duration: 0.6, ease }} />
+    <div className="fixed inset-0 z-[200]" aria-hidden>
+      {/* Pixel cover */}
+      <div className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)`, gridTemplateRows: `repeat(${ROWS}, 1fr)` }}>
+        {Array.from({ length: COLS * ROWS }, (_, i) => (
+          <motion.span
+            key={i}
+            className="bg-brand shadow-[0_0_0_1px_var(--color-brand)]"
+            initial={false}
+            animate={out ? { opacity: 0 } : { opacity: 1 }}
+            transition={{ duration: 0.18, delay: out ? 0.25 + noise(i) * 0.55 : 0 }}
+          />
+        ))}
+      </div>
+
+      {/* Logo */}
+      <AnimatePresence>
+        {!out && (
+          <motion.div
+            className="absolute inset-0 flex flex-col items-center justify-center gap-8 text-white"
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.3, ease }}
+          >
+            <svg viewBox="0 0 161.2 161.2" className="h-28 w-28 overflow-visible md:h-36 md:w-36" fill="currentColor">
+              {markPaths.map((p, i) => {
+                const dx = (noise(i + 3) - 0.5) * 120;
+                const dy = (noise(i + 11) - 0.5) * 120;
+                return (
+                  <motion.path
+                    key={i}
+                    d={p.d}
+                    initial={{ opacity: 0, x: dx, y: dy, scale: 0.4 }}
+                    animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                    transition={{ duration: 0.7, ease, delay: 0.1 + p.cell * 0.07 }}
+                    style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                  />
+                );
+              })}
+            </svg>
+            <svg viewBox="0 0 250.8 16.8" className="h-3.5 w-auto md:h-4" fill="currentColor">
+              {wordPaths.map((d, i) => (
+                <motion.path
+                  key={i}
+                  d={d}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, ease, delay: 0.85 + i * 0.06 }}
+                />
               ))}
             </svg>
-            <div className="overflow-hidden">
-              <motion.p className="text-4xl font-semibold tracking-tight" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ delay: 0.35, duration: 0.8, ease }}>
-                pixiverse<span className="text-accent">.</span>
-              </motion.p>
+            <div className="h-px w-40 overflow-hidden bg-white/15">
+              <motion.div className="h-full origin-left bg-white" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.6, ease: "easeInOut" }} />
             </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const perks = [
-  { title: "Real ownership", body: "Small teams, real products and decisions that are yours to make." },
+  { title: "Real ownership", body: "Real products, senior colleagues and decisions that are yours to make." },
   { title: "Senior peers", body: "Work with engineers who have built at scale and review code with care." },
   { title: "Flexible work", body: "Office in Gandhinagar or remote across India, with core overlap hours." },
   { title: "Learning budget", body: "Courses, certifications and conference tickets each year." },
@@ -26,7 +26,7 @@ export default function CareersPage() {
         eyebrow="Careers"
         title="Do the best work of your"
         em="career here."
-        lead="We are a small team that cares about craft, clear communication and software that lasts. If that sounds like you, we would like to hear from you."
+        lead="We are a senior, experienced team that cares about craft, clear communication and software that lasts. If that sounds like you, we would like to hear from you."
         crumbs={[{ href: "/careers", label: "Careers" }]}
       />
 

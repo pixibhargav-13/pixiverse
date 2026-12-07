@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
-import { Logo } from "@/components/ui/Logo";
+import { Logo, LogoMark, Wordmark } from "@/components/ui/Logo";
 import { industries, partner, services, site } from "@/lib/content";
 
 export function Footer() {
@@ -47,10 +47,9 @@ export function Footer() {
           {site.name} is a software development company in Gandhinagar, Gujarat, serving clients in Ahmedabad, across India and worldwide. We offer custom software development, web and mobile app development, Java and Spring Boot back ends, React and Next.js front ends, Flutter apps, data engineering with Snowflake and Power BI, cloud and DevOps on AWS and Azure, and AI integration.
         </p>
 
-        <div className="mt-12 overflow-hidden" aria-hidden>
-          <p className="select-none whitespace-nowrap text-[18vw] font-semibold leading-[0.8] tracking-[-0.06em] text-sunken lg:text-[15.5vw]">
-            pixiverse<span className="text-accent-100">.</span>
-          </p>
+        <div className="mt-14 flex items-end gap-[3%] text-line-strong" aria-hidden>
+          <LogoMark className="h-auto w-[13%]" />
+          <Wordmark className="h-auto w-[84%]" />
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
@@ -60,9 +59,6 @@ export function Footer() {
             <Link href="/terms" className="hover:text-ink">Terms</Link>
             <a href={site.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-ink">
               LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a href={site.social.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-ink">
-              GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>

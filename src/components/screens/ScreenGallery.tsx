@@ -77,7 +77,7 @@ export function ScreenGallery({ shots, tint }: { shots: Shot[]; tint: string }) 
                 i === index ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink-2 hover:border-ink",
               )}
             >
-              <span className={cn("font-mono text-[11px]", i === index ? "text-white/60" : "text-faint")}>0{i + 1}</span>
+              <span className={cn("font-mono text-[11px]", i === index ? "text-white/60" : "text-faint")}>{String(i + 1).padStart(2, "0")}</span>
               {s.title}
               <span className={cn("rounded-full px-1.5 py-0.5 font-mono text-[10px] uppercase", i === index ? "bg-white/15" : "bg-sunken text-muted")}>{s.device === "phone" ? "App" : "Web"}</span>
             </button>
@@ -125,7 +125,7 @@ export function ScreenGallery({ shots, tint }: { shots: Shot[]; tint: string }) 
           </AnimatePresence>
         </div>
       </div>
-      <p className="mt-4 text-xs text-faint">Screens are recreations with sample data. Client names, data and branding are not shown.</p>
+      <p className="mt-4 text-xs text-faint">{shots.every((s) => s.image) ? "Real product screenshots, shown with a demo account and sample data." : "Screens are recreations with sample data. Client names, data and branding are not shown."}</p>
     </div>
   );
 }

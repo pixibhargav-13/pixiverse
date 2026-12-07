@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaSection } from "@/components/sections/CtaSection";
-import { Promises } from "@/components/sections/Marketing";
 import { SectionHeader } from "@/components/ui/Primitives";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { engagement, services } from "@/lib/content";
@@ -76,7 +75,6 @@ export default function ServicesPage() {
       </section>
 
       <div className="pt-24 md:pt-32" />
-      <Promises />
 
       <CtaSection />
     </>

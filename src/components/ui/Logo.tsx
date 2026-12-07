@@ -1,24 +1,43 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { markPaths, wordPaths } from "./logo-paths";
 
-export function LogoMark({ className }: { className?: string }) {
+/** The square PIX / IVE / RSE pixel mark. Inherits colour from `currentColor`. */
+export function LogoMark({ className, animated = false }: { className?: string; animated?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" className={cn("h-7 w-7", className)} aria-hidden>
-      <rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1116" />
-      <rect x="8" y="8" width="7" height="7" rx="2" fill="#FFFFFF" />
-      <rect x="17" y="8" width="7" height="7" rx="2" fill="#2F5BFF" />
-      <rect x="8" y="17" width="7" height="7" rx="2" fill="#FFFFFF" opacity="0.55" />
+    <svg viewBox="0 0 161.2 161.2" className={cn("h-8 w-8", className)} fill="currentColor" aria-hidden>
+      {markPaths.map((p, i) => (
+        <path
+          key={i}
+          d={p.d}
+          className={animated ? "logo-cell" : undefined}
+          style={animated ? { animationDelay: `${p.cell * 45}ms` } : undefined}
+        />
+      ))}
     </svg>
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+/** The spaced PIXIVERSE wordmark. */
+export function Wordmark({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("group inline-flex items-center gap-2.5", className)} aria-label="Pixiverse Technology home">
-      <LogoMark className="transition-transform duration-500 ease-out-expo group-hover:rotate-90" />
-      <span className="text-[1.15rem] font-semibold tracking-tight">
-        pixiverse<span className="text-accent">.</span>
-      </span>
+    <svg viewBox="0 0 250.8 16.8" className={cn("h-3 w-auto", className)} fill="currentColor" aria-hidden>
+      {wordPaths.map((d, i) => (
+        <path key={i} d={d} />
+      ))}
+    </svg>
+  );
+}
+
+export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+  return (
+    <Link
+      href="/"
+      className={cn("group inline-flex items-center gap-3", tone === "dark" ? "text-brand" : "text-white", className)}
+      aria-label="Pixiverse Technology home"
+    >
+      <LogoMark animated className="h-8 w-8" />
+      <Wordmark className="h-[11px]" />
     </Link>
   );
 }

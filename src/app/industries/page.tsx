@@ -8,7 +8,7 @@ import { caseStudies, industries } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: "Healthcare and life sciences, consumer safety and asset tracking, community care, retail and apparel, and cybersecurity.",
+  description: "Healthcare and life sciences, consumer safety and asset tracking, home and garden services, retail and apparel, and cybersecurity.",
   alternates: { canonical: "/industries" },
 };
 

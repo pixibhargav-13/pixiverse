@@ -1,129 +1,161 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Bell, Check, Lock, MapPin, QrCode, ScanLine } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Bell, Lock, MapPin, ScanLine } from "lucide-react";
+import { PhoneImage } from "@/components/screens/frames";
 import { cn } from "@/lib/utils";
 
 const ease = [0.19, 1, 0.22, 1] as const;
+const ST = "/work/securetag";
+const DURATION = 6000;
 
-const steps = [
-  { icon: ScanLine, title: "Someone scans the tag", body: "A passer-by scans the QR on a parked car, a bag or a pet collar and picks a reason, with an optional note." },
-  { icon: Bell, title: "The owner is alerted live", body: "The owner gets an in-app alert and an email within seconds, even when the app is closed." },
-  { icon: Lock, title: "Nothing is shared without consent", body: "The scanner sees no phone number until the owner taps Accept. Decline ends the request quietly." },
-  { icon: MapPin, title: "Lost Mode speeds up recovery", body: "When an item is marked lost, contact is shared automatically and the finder can send a live location." },
+type Side = { shot: string; alt: string; caption: string };
+const steps: { icon: typeof ScanLine; title: string; body: string; scanner: Side; owner: Side }[] = [
+  {
+    icon: ScanLine,
+    title: "Someone scans the tag",
+    body: "A passer-by scans the QR with their phone camera. No app: they pick a reason and add a note.",
+    scanner: { shot: "scan-reason", alt: "Reach the car owner screen with six reasons", caption: "Picks a reason" },
+    owner: { shot: "owner-home", alt: "Owner app home showing everything protected", caption: "Nothing yet" },
+  },
+  {
+    icon: Bell,
+    title: "The owner is alerted live",
+    body: "Within seconds the owner gets the reason, the note and where the scan happened, in the app and by email.",
+    scanner: { shot: "waiting", alt: "Waiting for the owner screen", caption: "Waits, number hidden" },
+    owner: { shot: "owner-alert", alt: "Owner app with a vehicle blocked alert and map", caption: "Realtime alert" },
+  },
+  {
+    icon: Lock,
+    title: "Nothing is shared without consent",
+    body: "The scanner sees no phone number until the owner taps Accept. Decline ends the request quietly.",
+    scanner: { shot: "contact-shared", alt: "Owner contact shown after acceptance", caption: "Contact after Accept" },
+    owner: { shot: "accept", alt: "Scan details with Accept and share or Decline", caption: "Accept or decline" },
+  },
+  {
+    icon: MapPin,
+    title: "Lost Mode speeds up recovery",
+    body: "For an item marked lost, the finder sees the owner's message and contact at once, and the owner is told the moment it is scanned.",
+    scanner: { shot: "lost-finder", alt: "Finder screen for a lost suitcase", caption: "Finder sees contact" },
+    owner: { shot: "lost-alert", alt: "Owner app with a suitcase found alert", caption: "Told instantly" },
+  },
 ];
 
-/** Sticky scroll story: the phone on the right changes as each step scrolls into focus. */
-export function SecureTagStory() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActive(Math.min(steps.length - 1, Math.max(0, Math.floor(v * steps.length))));
-  });
-
+function PhoneSide({ side, label, step }: { side: Side; label: string; step: number }) {
   return (
-    <div ref={ref} className="grid gap-12 lg:grid-cols-12">
-      <ol className="lg:col-span-6">
-        {steps.map((s, i) => (
-          <li key={s.title} className="flex min-h-[38vh] items-center border-l border-line py-10 pl-8 lg:min-h-[60vh]">
-            <div className={cn("transition-opacity duration-500", active === i ? "opacity-100" : "lg:opacity-35")}>
-              <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl border transition-colors duration-500", active === i ? "border-accent bg-accent text-white" : "border-line bg-surface")}>
-                <s.icon className="h-5 w-5" />
-              </span>
-              <p className="mt-6 font-mono text-xs text-faint">0{i + 1} / 0{steps.length}</p>
-              <h3 className="h3 mt-2">{s.title}</h3>
-              <p className="mt-3 max-w-md leading-relaxed text-muted">{s.body}</p>
-              <div className="mt-8 lg:hidden"><Phone step={i} /></div>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div className="hidden lg:col-span-6 lg:block">
-        <div className="sticky top-[18vh] flex h-[64vh] items-center justify-center rounded-[28px] border border-line bg-[#EAF6F1] dot-bg">
-          <Phone step={active} />
-        </div>
+    <figure className="flex w-full min-w-0 max-w-[230px] flex-col items-center">
+      <figcaption className="mb-3 flex items-center gap-2 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-muted">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#4f46e5]" />
+        {label}
+      </figcaption>
+      <div className="relative w-full">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.45, ease }}
+          >
+            <PhoneImage image={{ src: `${ST}/${side.shot}.webp`, w: 390, h: 806 }} alt={side.alt} />
+          </motion.div>
+        </AnimatePresence>
       </div>
-    </div>
+      <p className="mt-3 text-center text-sm font-medium text-ink-2">{side.caption}</p>
+    </figure>
   );
 }
 
-function Phone({ step }: { step: number }) {
+/** How SecureTag works, shown from both sides: the person scanning and the owner. Auto-advances, click to jump. */
+export function SecureTagStory() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+  const auto = !paused && !reduce;
+
+  useEffect(() => {
+    if (!auto) return;
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % steps.length), DURATION);
+    return () => window.clearTimeout(t);
+  }, [active, auto]);
+
+  const s = steps[active];
+  const list = useRef<HTMLOListElement>(null);
+
+  // Keep the active pill visible in the horizontal row on small screens.
+  useEffect(() => {
+    const el = list.current;
+    const item = el?.children[active] as HTMLElement | undefined;
+    if (!el || !item || el.scrollWidth <= el.clientWidth) return;
+    el.scrollTo({ left: item.offsetLeft - 24, behavior: reduce ? "auto" : "smooth" });
+  }, [active, reduce]);
+
   return (
-    <div className="mx-auto w-[260px] rounded-[2.2rem] border border-line bg-surface p-4 shadow-[0_40px_90px_-35px_rgba(14,17,22,0.4)]">
-      <div className="mx-auto mb-5 h-1.5 w-14 rounded-full bg-sunken" />
-      <div className="relative h-[300px]">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={step}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={{ duration: 0.45, ease }}
-            className="absolute inset-0"
-          >
-            {step === 0 && (
-              <div className="flex h-full flex-col items-center">
-                <div className="relative flex h-36 w-36 items-center justify-center rounded-2xl border border-line">
-                  <QrCode className="h-20 w-20" strokeWidth={1.2} />
-                  <motion.span className="absolute inset-x-3 h-0.5 bg-accent" animate={{ top: ["15%", "85%", "15%"] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }} />
-                </div>
-                <p className="mt-5 text-xs font-medium">Why are you scanning?</p>
-                <div className="mt-3 w-full space-y-1.5 text-[11px]">
-                  {["Blocking my vehicle", "Lights left on", "Found this item"].map((r, i) => (
-                    <div key={r} className={cn("rounded-lg border px-3 py-2", i === 0 ? "border-accent bg-accent-50" : "border-line")}>{r}</div>
-                  ))}
-                </div>
-              </div>
-            )}
-            {step === 1 && (
-              <div className="space-y-3">
-                <div className="flex items-center gap-2.5 rounded-xl bg-accent-50 p-3">
-                  <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white">
-                    <Bell className="h-4 w-4" />
-                    <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-medium">Your tag was scanned</p>
-                    <p className="text-[10px] text-muted">Just now</p>
-                  </div>
-                </div>
-                <div className="rounded-xl border border-line p-3 text-[11px] text-ink-2">Reason: blocking my vehicle<br /><span className="text-muted">Note: white hatchback near gate 2</span></div>
-                <div className="rounded-xl border border-line p-3 text-[11px] text-muted">Email alert sent</div>
-              </div>
-            )}
-            {step === 2 && (
-              <div className="flex h-full flex-col justify-between">
-                <div>
-                  <p className="text-sm font-medium">Share your contact?</p>
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted">The person who scanned will only see your number if you accept.</p>
-                  <div className="mt-4 flex items-center gap-2 rounded-lg border border-line px-3 py-2.5 text-[11px] text-muted"><Lock className="h-3.5 w-3.5" /> +91 ••••• •••••</div>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <span className="rounded-full border border-line py-2.5 text-center">Decline</span>
-                  <span className="flex items-center justify-center gap-1 rounded-full bg-ink py-2.5 text-white"><Check className="h-3.5 w-3.5" /> Accept</span>
-                </div>
-              </div>
-            )}
-            {step === 3 && (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-xl border border-amber/40 bg-amber/10 p-3 text-xs">
-                  <span className="font-medium">Lost Mode</span>
-                  <span className="flex h-5 w-9 items-center rounded-full bg-ink p-0.5"><span className="ml-auto h-4 w-4 rounded-full bg-white" /></span>
-                </div>
-                <div className="relative h-40 overflow-hidden rounded-xl border border-line bg-[#EEF1F5]">
-                  <div className="absolute inset-0 grid-bg" />
-                  <span className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-white">
-                    <MapPin className="h-4 w-4" />
-                    <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent" />
-                  </span>
-                </div>
-                <p className="text-[11px] text-muted">Finder shared a live location</p>
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
+    <div
+      className="overflow-hidden rounded-[28px] border border-line bg-surface"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Steps */}
+        <div className="min-w-0 border-b border-line p-6 md:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
+          <p className="eyebrow">How it works</p>
+          <h3 className="h3 mt-4">One scan, two phones, the owner in control.</h3>
+
+          <ol ref={list} role="tablist" aria-label="SecureTag steps" className="-mx-6 mt-8 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:-mx-10 md:px-10 lg:mx-0 lg:px-0 lg:flex-col lg:gap-0 lg:overflow-visible">
+            {steps.map((st, i) => {
+              const on = i === active;
+              return (
+                <li key={st.title} className="shrink-0 lg:border-t lg:border-line lg:last:border-b">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    onClick={() => setActive(i)}
+                    className={cn(
+                      "relative flex w-full items-start gap-4 overflow-hidden rounded-full border px-4 py-2 text-left transition-colors lg:rounded-none lg:border-0 lg:px-0 lg:py-5",
+                      on ? "border-ink bg-ink text-white lg:bg-transparent lg:text-ink" : "border-line text-ink-2 hover:text-ink",
+                    )}
+                  >
+                    <span className={cn("hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors lg:flex", on ? "border-[#4f46e5] bg-[#4f46e5] text-white" : "border-line bg-paper text-muted")}>
+                      <st.icon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-2 whitespace-nowrap text-sm font-medium lg:text-base">
+                        <span className={cn("font-pixel", on ? "text-white/60 lg:text-[#4f46e5]" : "text-faint")}>0{i + 1}</span>
+                        {st.title}
+                      </span>
+                      <span className={cn("mt-1.5 hidden text-sm leading-relaxed text-muted", on && "lg:block")}>{st.body}</span>
+                    </span>
+                    {on && auto && (
+                      <motion.span
+                        key={active}
+                        className="absolute bottom-0 left-0 hidden h-0.5 w-full origin-left bg-[#4f46e5] lg:block"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: DURATION / 1000, ease: "linear" }}
+                      />
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+
+          <p className="mt-6 text-sm leading-relaxed text-muted lg:hidden">{s.body}</p>
+        </div>
+
+        {/* Two phones */}
+        <div className="relative min-w-0 bg-[#eeeefb] px-4 py-8 sm:px-8 md:py-12 lg:col-span-7">
+          <div className="pointer-events-none absolute inset-0 dot-bg opacity-60" />
+          <div className="relative mx-auto grid max-w-[520px] grid-cols-2 items-start justify-items-center gap-4 sm:gap-8">
+            <PhoneSide side={s.scanner} label="Person scanning" step={active} />
+            <div className="flex w-full min-w-0 justify-center sm:pt-10">
+              <PhoneSide side={s.owner} label="Owner" step={active} />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

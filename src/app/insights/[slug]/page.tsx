@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { ArticleCard } from "@/components/sections/ArticleCard";
+import { ArticleCover } from "@/components/sections/ArticleCover";
 import { Reveal } from "@/components/motion/Reveal";
 import { articles, formatDate, getArticle } from "@/lib/insights";
 import { getService, site } from "@/lib/content";
@@ -39,6 +40,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
     "@context": "https://schema.org",
     "@type": "Article",
     headline: a.title,
+    image: `${site.url}/opengraph-image`,
     description: a.excerpt,
     datePublished: a.date,
     keywords: a.keywords.join(", "),
@@ -57,7 +59,10 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
       </PageHero>
 
       <article className="container-x pb-24 md:pb-32">
-        <div className="grid gap-12 border-t border-line pt-14 lg:grid-cols-12">
+        <Reveal>
+          <ArticleCover article={a} large className="aspect-[16/9] rounded-[28px] md:aspect-[21/9]" />
+        </Reveal>
+        <div className="mt-14 grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-28">
               <p className="font-mono text-xs tracking-[0.14em] text-faint uppercase">In this article</p>

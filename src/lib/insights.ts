@@ -1,3 +1,5 @@
+export type CoverArt = "checklist" | "audit" | "consent" | "warehouse";
+
 /* Insights (blog) articles. Dates and authorship are PLACEHOLDER until the owner confirms. */
 
 export type Article = {
@@ -10,6 +12,7 @@ export type Article = {
   author: string;
   service: string;
   keywords: string[];
+  art: CoverArt;
   body: { h?: string; p: string[]; list?: string[] }[];
 };
 
@@ -24,6 +27,7 @@ export const articles: Article[] = [
     author: "Pixiverse Engineering",
     service: "product-engineering",
     keywords: ["software development company in Ahmedabad", "software company in Gandhinagar", "hire developers Gujarat", "custom software development India"],
+    art: "checklist",
     body: [
       {
         p: [
@@ -79,6 +83,7 @@ export const articles: Article[] = [
     author: "Pixiverse Engineering",
     service: "backend-apis",
     keywords: ["EDC audit trail", "clinical trial software development", "21 CFR Part 11 audit trail", "electronic data capture platform"],
+    art: "audit",
     body: [
       {
         p: [
@@ -123,6 +128,7 @@ export const articles: Article[] = [
     author: "Pixiverse Engineering",
     service: "product-engineering",
     keywords: ["privacy-first QR code", "QR tag for vehicles", "lost and found QR tag", "Supabase realtime app"],
+    art: "consent",
     body: [
       {
         p: [
@@ -162,6 +168,7 @@ export const articles: Article[] = [
     author: "Pixiverse Engineering",
     service: "data-engineering",
     keywords: ["Power BI consulting India", "Snowflake data engineering", "data warehouse modernisation", "BI performance"],
+    art: "warehouse",
     body: [
       {
         p: [

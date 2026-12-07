@@ -1,5 +1,5 @@
-import { ArrowUpRight, CalendarCheck, Code2, FileText, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
-import { bigStats, clientTypes, partner, promises, regions } from "@/lib/content";
+import { ArrowUpRight, GraduationCap, MapPin } from "lucide-react";
+import { bigStats, partner, regions } from "@/lib/content";
 import { articles } from "@/lib/insights";
 import { Counter } from "@/components/motion/Counter";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
@@ -7,28 +7,6 @@ import { SectionHeader } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArticleCard } from "./ArticleCard";
 import { cn } from "@/lib/utils";
-
-/** Anonymised client types in a slow marquee. */
-export function TrustStrip({ className }: { className?: string }) {
-  const row = [...clientTypes, ...clientTypes];
-  return (
-    <div className={cn("container-x", className)}>
-      <div className="flex flex-col gap-5 border-y border-line py-6 md:flex-row md:items-center md:gap-10">
-        <p className="shrink-0 font-mono text-xs tracking-[0.14em] text-muted uppercase">Trusted by teams like</p>
-        <div className="group flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]" style={{ ["--marquee-duration" as string]: "55s" }}>
-          <ul className="flex w-max shrink-0 animate-marquee items-center gap-10 pr-10 group-hover:[animation-play-state:paused]" aria-label="Types of clients we work with">
-            {row.map((t, i) => (
-              <li key={i} aria-hidden={i >= clientTypes.length} className="flex items-center gap-3 text-[0.95rem] whitespace-nowrap text-ink-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-surface font-mono text-[10px] text-muted">{t.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /** Eight-figure stats grid. */
 export function StatsGrid({ className }: { className?: string }) {
@@ -41,28 +19,6 @@ export function StatsGrid({ className }: { className?: string }) {
         </StaggerItem>
       ))}
     </Stagger>
-  );
-}
-
-const promiseIcons = [FileText, CalendarCheck, Code2, ShieldCheck];
-
-export function Promises() {
-  return (
-    <section className="container-x section-y">
-      <SectionHeader eyebrow="Our commitments" title="What you can count on" em="from day one." />
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {promises.map((p, i) => {
-          const Icon = promiseIcons[i % promiseIcons.length];
-          return (
-            <Reveal key={p.title} delay={i * 0.06} className="card h-full p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-50 text-accent"><Icon className="h-5 w-5" /></span>
-              <h3 className="mt-8 text-lg font-medium tracking-tight">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
-            </Reveal>
-          );
-        })}
-      </div>
-    </section>
   );
 }
 

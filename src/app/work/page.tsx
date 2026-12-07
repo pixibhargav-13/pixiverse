@@ -5,7 +5,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies: clinical trial data capture, SecureTag, CaringYard, threat intelligence modernisation, sales analytics and AI media tools.",
+  description: "Case studies: clinical trial data capture, SecureTag, CaringYard, Intel 471 threat intelligence, sales analytics and AI media tools.",
   alternates: { canonical: "/work" },
 };
 

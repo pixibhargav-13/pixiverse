@@ -6,12 +6,13 @@ import { ScrollSentence } from "@/components/sections/ScrollSentence";
 import { ServicesList } from "@/components/sections/ServicesList";
 import { CaseCard } from "@/components/sections/CaseCard";
 import { SecureTagStory } from "@/components/sections/SecureTagStory";
+import { SecureTagFeature } from "@/components/sections/SecureTagFeature";
 import { ProcessTrack } from "@/components/sections/ProcessTrack";
 import { Faq } from "@/components/sections/Faq";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { Marquee, SectionHeader } from "@/components/ui/Primitives";
 import { ScreenStrip } from "@/components/screens/ScreenStrip";
-import { GlobalReach, LatestInsights, PartnerSection, Promises, StatsGrid, TrustStrip } from "@/components/sections/Marketing";
+import { GlobalReach, LatestInsights, PartnerSection, StatsGrid } from "@/components/sections/Marketing";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal, WordReveal } from "@/components/motion/Reveal";
 import { caseStudies, faqs, site, techLogos, testimonials } from "@/lib/content";
@@ -32,7 +33,6 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
-      <TrustStrip className="-mt-6 mb-16 md:mb-20" />
 
       <section className="border-y border-line bg-surface py-10" aria-label="Technologies">
         <div className="container-x mb-6 flex items-center justify-between gap-6">
@@ -47,7 +47,7 @@ export default function Home() {
           <Reveal className="lg:col-span-3"><span className="eyebrow">Who we are</span></Reveal>
           <div className="lg:col-span-9">
             <ScrollSentence
-              text="We are a small, senior team of engineers, designers and data specialists. We build software that teams trust with clinical records, private contact details and business decisions, and we stay to keep it running."
+              text="We are a senior, experienced team of engineers, designers and data specialists, with more than ten years of shipping production software behind us. We build software that teams trust with clinical records, private contact details and business decisions, and we stay to keep it running."
               highlight={["trust", "running"]}
             />
             <Reveal className="mt-10"><ButtonLink href="/about" variant="secondary">About Pixiverse</ButtonLink></Reveal>
@@ -87,32 +87,18 @@ export default function Home() {
       <section className="overflow-hidden section-y">
         <div className="container-x">
           <SectionHeader
-            eyebrow="On screen"
-            title="Dashboards, forms and apps"
-            em="people use every day."
-            lead="A look at the interfaces behind our case studies. Each screen is recreated with sample data so no client information is shown."
+            eyebrow="What we build"
+            title="Mobile apps, web platforms,"
+            em="APIs and real products."
+            lead="Phones in people's pockets, tags on their cars, garden visits booked in a few taps and the APIs underneath. Client screens are recreated with sample data so no client information is shown."
           />
         </div>
         <div className="mt-14"><ScreenStrip /></div>
       </section>
 
       <section className="container-x section-y">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Reveal><span className="eyebrow">Our product</span></Reveal>
-            <WordReveal text="SecureTag. Privacy-first QR tags," em="built in-house." className="h2 mt-5" />
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Reveal delay={0.1}>
-              <p className="lead">We design and run our own product, which keeps our engineering honest. SecureTag lets anyone reach the owner of a car, bag or pet without ever seeing their phone number.</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/products/securetag">Explore SecureTag</ButtonLink>
-                <ButtonLink href="/work/securetag-v2" variant="secondary">Read the case study</ButtonLink>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-        <div className="mt-16"><SecureTagStory /></div>
+        <SecureTagFeature />
+        <div className="mt-4"><SecureTagStory /></div>
       </section>
 
       <ProcessTrack
@@ -126,8 +112,6 @@ export default function Home() {
           </div>
         }
       />
-
-      <Promises />
 
       <section className="container-x section-y">
         <SectionHeader eyebrow="In numbers" title="Proof we can" em="stand behind." />

@@ -55,3 +55,25 @@ All numbers, names and records inside the screenshots are sample data (for examp
 ## Confirmed and real
 
 - Academic partner: InfiVidhya, https://infividhya.com (top bar, footer, Home, About, Careers).
+
+## SecureTag screenshots (real)
+
+SecureTag screens are now real screenshots in `public/work/securetag/`, lightly edited (cropped, cursor removed):
+- Public pages captured from https://securetag.in (landing, emergency SOS, scenarios, mobile landing).
+- Logged-in web and Android app screens taken from the official demo video, which uses a demo account and sample data (Aarav Mehta, +15555550100, GJ01 AB 1234).
+- v1 screens taken from the SecureTag user manual.
+
+Other projects (EDC, CaringYard, analytics, threat intel, AI) still use code-drawn recreations until real screenshots are supplied.
+
+## Stock photos (replace with our own)
+
+`src/lib/photos.ts` uses free Unsplash photos (Unsplash License) for:
+- CaringYard garden photos (case page hero, photo grid, the in-app screens).
+- Engineering team photos in the home "What we build" strip.
+Swap these for real photos of CaringYard jobs and of our team when available.
+
+## Needs owner input
+
+- Intel 471 case study: written from our existing threat-intel project notes. Add the Upwork project details (scope, dates, feedback) to `src/lib/content.ts`.
+- CaringYard: copy now describes a gardener marketplace. Confirm services, numbers and stack.
+- SecureTag timeline on the home page (2024 v1, 2025 v2, 2026 Android app and SOS): confirm the years.

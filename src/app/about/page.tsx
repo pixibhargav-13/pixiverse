@@ -9,7 +9,7 @@ import { process, values } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Pixiverse Technology is a small senior team of engineers, designers and data specialists based in Gandhinagar, India.",
+  description: "Pixiverse Technology is a senior, experienced team of engineers, designers and data specialists based in Gandhinagar, India.",
   alternates: { canonical: "/about" },
 };
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About Pixiverse"
-        title="A small team that builds"
+        title="A senior, experienced team that builds"
         em="for the long run."
         lead="Pixiverse Technology is an engineering studio in Gandhinagar, India. We partner with founders and product teams to design, build and run software that has to be secure, fast and dependable."
         crumbs={[{ href: "/about", label: "About" }]}

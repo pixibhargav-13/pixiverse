@@ -1,18 +1,34 @@
+import { gardenPhotos, type Photo } from "./photos";
+
 /* Screen metadata for case studies. Screens are fictional recreations: no client data or branding. */
 
 export type ScreenId =
   | "edc-dashboard"
   | "edc-form"
   | "edc-audit"
-  | "tag1-admin"
-  | "tag1-scan"
-  | "tag1-owner"
-  | "tag2-alert"
-  | "tag2-chat"
-  | "tag2-web"
+  | "st-landing"
+  | "st-landing-sos"
+  | "st-landing-scenarios"
+  | "st-dashboard"
+  | "st-tag"
+  | "st-mobile-landing"
+  | "st-scan-reason"
+  | "st-waiting"
+  | "st-contact-shared"
+  | "st-lost-finder"
+  | "st-owner-home"
+  | "st-owner-alert"
+  | "st-accept"
+  | "st-accident-alert"
+  | "st-lost-alert"
+  | "st-history"
+  | "st-v1-activate"
+  | "st-v1-reason"
+  | "st-v1-waiting"
   | "cy-home"
   | "cy-booking"
   | "cy-admin"
+  | "cy-review"
   | "bi-securetag"
   | "apparel-overview"
   | "pipeline-runs"
@@ -26,6 +42,8 @@ export type Note = { x: number; y: number; text: string };
 
 export type Shot = {
   id: ScreenId;
+  /** Real screenshot. When set, the image is shown instead of a code-drawn screen. */
+  image?: { src: string; w: number; h: number };
   device: "desktop" | "phone";
   title: string;
   caption: string;
@@ -33,7 +51,7 @@ export type Shot = {
   notes: Note[];
 };
 
-export const shots: Record<ScreenId, Shot> = {
+const drawnShots = {
   "edc-dashboard": {
     id: "edc-dashboard",
     device: "desktop",
@@ -72,111 +90,62 @@ export const shots: Record<ScreenId, Shot> = {
       { x: 58, y: 88, text: "Hash-chained, tamper-evident log" },
     ],
   },
-  "tag1-admin": {
-    id: "tag1-admin",
-    device: "desktop",
-    title: "Operations console",
-    url: "admin.securetag.in/dashboard",
-    caption: "The v1 admin console tracks tag batches, scans and lost-mode alerts, served by Spring Boot services on AWS.",
-    notes: [
-      { x: 36, y: 17, text: "Tag, scan and response KPIs" },
-      { x: 42, y: 48, text: "Daily scan volume" },
-      { x: 86, y: 48, text: "Scans by item category" },
-      { x: 55, y: 88, text: "Live scan feed with outcomes" },
-    ],
-  },
-  "tag1-scan": {
-    id: "tag1-scan",
-    device: "phone",
-    title: "Public scan page",
-    caption: "Whoever scans a tag sees what the owner chose to share and can call or message without seeing a phone number.",
-    notes: [
-      { x: 30, y: 28, text: "Lost mode shown at a glance" },
-      { x: 50, y: 78, text: "Masked calls and messages" },
-      { x: 50, y: 95, text: "Owner number never revealed" },
-    ],
-  },
-  "tag1-owner": {
-    id: "tag1-owner",
-    device: "phone",
-    title: "Owner app",
-    caption: "Owners manage every tag, switch on lost mode and see scan counts from one screen.",
-    notes: [
-      { x: 50, y: 22, text: "Summary of protected items" },
-      { x: 80, y: 62, text: "Lost mode per tag" },
-    ],
-  },
-  "tag2-alert": {
-    id: "tag2-alert",
-    device: "phone",
-    title: "Contact request",
-    caption: "In v2 nothing is shared until the owner accepts. The request shows the reason, the message and roughly where the scan happened.",
-    notes: [
-      { x: 50, y: 6, text: "Realtime push via Supabase" },
-      { x: 50, y: 35, text: "Approximate scan location" },
-      { x: 50, y: 80, text: "Consent before any contact" },
-    ],
-  },
-  "tag2-chat": {
-    id: "tag2-chat",
-    device: "phone",
-    title: "Private chat",
-    caption: "Once accepted, both sides talk through a relay that closes on its own, with optional live location for a short time.",
-    notes: [
-      { x: 50, y: 15, text: "Chat expires automatically" },
-      { x: 62, y: 72, text: "Time-limited location sharing" },
-    ],
-  },
-  "tag2-web": {
-    id: "tag2-web",
-    device: "desktop",
-    title: "Owner web dashboard",
-    url: "securetag.in/app",
-    caption: "The Next.js web app gives owners their tags, scan history and privacy controls in one place.",
-    notes: [
-      { x: 55, y: 22, text: "Every tag with its status" },
-      { x: 42, y: 70, text: "Full scan history" },
-      { x: 86, y: 66, text: "Owner-controlled privacy" },
-    ],
-  },
+
+
+
+
+
+
   "cy-home": {
     id: "cy-home",
     device: "phone",
-    title: "Family app home",
-    caption: "Families see the next visit, browse services and book trusted caregivers nearby.",
+    title: "Homeowner app",
+    caption: "Homeowners see their next garden visit, browse services and book trusted, rated gardeners nearby.",
     notes: [
-      { x: 50, y: 28, text: "Next visit with live tracking" },
-      { x: 50, y: 52, text: "Care services in one tap" },
-      { x: 50, y: 78, text: "Verified, rated caregivers" },
+      { x: 50, y: 20, text: "Next visit at a glance" },
+      { x: 50, y: 47, text: "Garden services in one tap" },
+      { x: 50, y: 78, text: "Verified, rated gardeners" },
     ],
   },
   "cy-booking": {
     id: "cy-booking",
     device: "phone",
     title: "Booking flow",
-    caption: "Booking takes a day, a time and a confirmation. Taken slots are shown so there is no back and forth.",
+    caption: "Booking takes a lawn size, a day, a start time and any add-ons. Taken slots are shown, and the price is clear before you confirm.",
     notes: [
-      { x: 50, y: 33, text: "Real availability" },
-      { x: 50, y: 74, text: "Clear price before you book" },
+      { x: 50, y: 25, text: "Priced by lawn size" },
+      { x: 50, y: 44, text: "Real availability" },
+      { x: 50, y: 70, text: "Add-ons with clear prices" },
+    ],
+  },
+  "cy-review": {
+    id: "cy-review",
+    device: "phone",
+    title: "Photos and review",
+    caption: "When the visit ends, the gardener uploads before and after photos and the homeowner rates the job or rebooks in one tap.",
+    notes: [
+      { x: 50, y: 25, text: "Before and after photos" },
+      { x: 50, y: 56, text: "Ratings that keep quality high" },
+      { x: 80, y: 94, text: "Rebook the same gardener" },
     ],
   },
   "cy-admin": {
     id: "cy-admin",
     device: "desktop",
-    title: "Care operations dashboard",
+    title: "Operations console",
     url: "ops.caringyard.example",
-    caption: "Coordinators run the week from one dashboard: schedule, caregiver availability, ratings and anything that needs attention.",
+    caption: "The operations team sees every garden job of the day on a route map, with gardener availability, ratings and repeat customers.",
     notes: [
-      { x: 38, y: 17, text: "Weekly service KPIs" },
-      { x: 50, y: 62, text: "Visits by caregiver and day" },
-      { x: 88, y: 56, text: "Exceptions surfaced first" },
+      { x: 38, y: 17, text: "Daily jobs and ratings" },
+      { x: 45, y: 62, text: "Jobs on a live route map" },
+      { x: 88, y: 56, text: "Today's run sheet" },
     ],
   },
   "bi-securetag": {
     id: "bi-securetag",
     device: "desktop",
     title: "Product analytics report",
-    url: "reports.securetag.in/insights",
+    url: "app.powerbi.com/securetag-insights",
     caption: "Sales, activations and scans in one report, so the team can see which channels and cities drive real usage.",
     notes: [
       { x: 40, y: 14, text: "Slicers for date, city and plan" },
@@ -272,13 +241,141 @@ export const shots: Record<ScreenId, Shot> = {
   },
 };
 
-export const caseShots: Record<string, { tint: string; ids: ScreenId[] }> = {
+
+const ST = "/work/securetag";
+const phoneImg = (name: string) => ({ src: `${ST}/${name}.webp`, w: 390, h: 806 });
+const v1Img = (name: string) => ({ src: `${ST}/${name}.webp`, w: 362, h: 760 });
+
+/** Real SecureTag screenshots from securetag.in and the product demo (sample account data). */
+const secureTagShots: Record<string, Shot> = {
+  "st-landing": {
+    id: "st-landing", device: "desktop", title: "Landing page", url: "securetag.in",
+    image: { src: `${ST}/landing.webp`, w: 1920, h: 1200 },
+    caption: "The public site explains the product in one line and backs it with the numbers people care about: three seconds, no app, private until you accept.",
+    notes: [{ x: 47, y: 26, text: "One-line promise above the fold" }, { x: 50, y: 83, text: "Proof points in plain numbers" }],
+  },
+  "st-landing-sos": {
+    id: "st-landing-sos", device: "desktop", title: "Emergency SOS", url: "securetag.in",
+    image: { src: `${ST}/landing-sos.webp`, w: 1920, h: 1180 },
+    caption: "Accident and emergency scans skip the wait. The emergency contacts are alerted at once with the scan location.",
+    notes: [{ x: 60, y: 5, text: "Emergency path explained first" }, { x: 62, y: 28, text: "Instant SOS, location, family alerts" }, { x: 68, y: 66, text: "Three steps, under 30 seconds" }],
+  },
+  "st-landing-scenarios": {
+    id: "st-landing-scenarios", device: "desktop", title: "Real-life scenarios", url: "securetag.in",
+    image: { src: `${ST}/landing-scenarios.webp`, w: 1920, h: 1480 },
+    caption: "Everyday situations on Indian streets, each with the outcome SecureTag changes.",
+    notes: [{ x: 20, y: 29, text: "Wrong parking" }, { x: 66, y: 52, text: "Accident, driver injured" }, { x: 20, y: 71, text: "Lights left on" }],
+  },
+  "st-dashboard": {
+    id: "st-dashboard", device: "desktop", title: "Owner dashboard", url: "securetag.in/dashboard",
+    image: { src: `${ST}/web-dashboard.webp`, w: 1320, h: 736 },
+    caption: "Owners see every vehicle and item they protect, with view, edit, QR download and Lost Mode one click away.",
+    notes: [{ x: 50, y: 31, text: "Tags, active, Lost Mode, pending" }, { x: 37.5, y: 59, text: "One-click Lost Mode per tag" }, { x: 38, y: 69, text: "Items as well as vehicles" }],
+  },
+  "st-tag": {
+    id: "st-tag", device: "desktop", title: "Live tag", url: "securetag.in/tag/DEMOJYQN",
+    image: { src: `${ST}/web-tag.webp`, w: 1320, h: 660 },
+    caption: "Once a tag is activated it is live straight away. The owner sees exactly what a scanner gets after they accept.",
+    notes: [{ x: 69, y: 13, text: "Confirmation the tag is live" }, { x: 50, y: 52, text: "What a scanner sees after consent" }, { x: 68, y: 71, text: "Lost Mode in one tap" }],
+  },
+  "st-mobile-landing": {
+    id: "st-mobile-landing", device: "phone", title: "Mobile landing", image: { src: `${ST}/mobile-landing.webp`, w: 780, h: 1688 },
+    caption: "Most visitors arrive from a phone after scanning, so the landing page is built mobile first.",
+    notes: [{ x: 85, y: 21, text: "Mobile-first layout" }],
+  },
+  "st-scan-reason": {
+    id: "st-scan-reason", device: "phone", title: "Scan: pick a reason", image: phoneImg("scan-reason"),
+    caption: "A stranger scans the sticker with their phone camera. No app: they pick a reason, add a note and send.",
+    notes: [{ x: 50, y: 15, text: "Opens in the phone browser" }, { x: 50, y: 42, text: "Six reasons, one tap" }, { x: 50, y: 82, text: "Optional note for the owner" }],
+  },
+  "st-waiting": {
+    id: "st-waiting", device: "phone", title: "Scan: waiting", image: phoneImg("waiting"),
+    caption: "The person who scanned waits while the owner decides. Nothing about the owner is shown yet.",
+    notes: [{ x: 72, y: 21, text: "Owner alerted, number still private" }],
+  },
+  "st-contact-shared": {
+    id: "st-contact-shared", device: "phone", title: "Scan: contact shared", image: phoneImg("contact-shared"),
+    caption: "After the owner accepts, the scanner gets the owner's name, number and vehicle, plus an emergency contact.",
+    notes: [{ x: 42, y: 17, text: "Shared only after consent" }, { x: 9, y: 57, text: "Call the owner directly" }, { x: 9, y: 67, text: "Emergency contact as backup" }],
+  },
+  "st-lost-finder": {
+    id: "st-lost-finder", device: "phone", title: "Scan: lost item", image: phoneImg("lost-finder"),
+    caption: "For an item in Lost Mode, the finder sees the owner's message and contact straight away.",
+    notes: [{ x: 60, y: 19, text: "Owner's Lost Mode message" }, { x: 50, y: 64, text: "Instant call or email" }],
+  },
+  "st-owner-home": {
+    id: "st-owner-home", device: "phone", title: "App: home", image: phoneImg("owner-home"),
+    caption: "The Android app opens on a simple status: everything protected, how many tags, anything in Lost Mode.",
+    notes: [{ x: 88, y: 17, text: "Protection status at a glance" }, { x: 92, y: 59, text: "Every vehicle with QR and edit" }],
+  },
+  "st-owner-alert": {
+    id: "st-owner-alert", device: "phone", title: "App: realtime alert", image: phoneImg("owner-alert"),
+    caption: "The owner is alerted instantly with the reason, the note and where the scan happened.",
+    notes: [{ x: 88, y: 6, text: "Realtime push with the reason" }, { x: 90, y: 54, text: "Their note in full" }, { x: 50, y: 82, text: "Scanner's location on a map" }],
+  },
+  "st-accept": {
+    id: "st-accept", device: "phone", title: "App: accept or decline", image: phoneImg("accept"),
+    caption: "Nothing is shared until the owner taps Accept. Declining keeps the number private.",
+    notes: [{ x: 82, y: 21, text: "Reason and time" }, { x: 88, y: 46, text: "Their note" }, { x: 5, y: 92, text: "Accept or decline" }],
+  },
+  "st-accident-alert": {
+    id: "st-accident-alert", device: "phone", title: "App: accident alert", image: phoneImg("accident-alert"),
+    caption: "Accidents are different. Contact is shared at once and the emergency contact is alerted too.",
+    notes: [{ x: 88, y: 5, text: "Urgent alert, own sound" }, { x: 50, y: 28, text: "No waiting in an emergency" }],
+  },
+  "st-lost-alert": {
+    id: "st-lost-alert", device: "phone", title: "App: lost item found", image: phoneImg("lost-alert"),
+    caption: "When a lost suitcase is scanned, the owner is told the moment it happens.",
+    notes: [{ x: 88, y: 5, text: "Told the moment it is scanned" }, { x: 84, y: 37, text: "Lost Mode switch per item" }, { x: 50, y: 70, text: "Recent scans with outcome" }],
+  },
+  "st-history": {
+    id: "st-history", device: "phone", title: "App: scan history", image: phoneImg("history"),
+    caption: "Every scan is kept with its time and outcome, so owners always know what happened.",
+    notes: [{ x: 88, y: 22, text: "Nothing left waiting" }, { x: 50, y: 50, text: "Every scan with its outcome" }],
+  },
+  "st-v1-activate": {
+    id: "st-v1-activate", device: "phone", title: "Activate a new tag", image: v1Img("v1-activate"),
+    caption: "The first scan of a new sticker leads the owner to register and activate it.",
+    notes: [{ x: 78, y: 17, text: "Unregistered tag detected" }, { x: 50, y: 38, text: "Register or log in to activate" }],
+  },
+  "st-v1-reason": {
+    id: "st-v1-reason", device: "phone", title: "Reach the owner", image: v1Img("v1-reason"),
+    caption: "Version one introduced reason-based contact: the scanner picks why they need the owner.",
+    notes: [{ x: 50, y: 31, text: "Reason picker" }, { x: 90, y: 86, text: "Request sent to the owner" }],
+  },
+  "st-v1-waiting": {
+    id: "st-v1-waiting", device: "phone", title: "Waiting for the owner", image: v1Img("v1-waiting"),
+    caption: "The scanner waits while the owner decides whether to share their number.",
+    notes: [{ x: 72, y: 22, text: "Consent before contact" }],
+  },
+};
+
+export const shots = { ...drawnShots, ...secureTagShots } as Record<ScreenId, Shot>;
+
+const tagPhoto: Photo = { src: "/work/securetag/tag-photo.webp", alt: "A SecureTag luggage tag" };
+const stickerPhoto: Photo = { src: "/work/securetag/sticker.webp", alt: "The printed SecureTag sticker with a unique QR code", contain: true };
+
+export type CaseShots = {
+  tint: string;
+  ids: ScreenId[];
+  /** Show the first three phones side by side instead of a desktop with a phone. */
+  phones?: boolean;
+  /** Photo behind the hero composition, and a photo strip on the case page. */
+  photos?: Photo[];
+};
+
+export const caseShots: Record<string, CaseShots> = {
   "edc-platform": { tint: "#eef0ff", ids: ["edc-dashboard", "edc-form", "edc-audit"] },
-  "securetag-v1": { tint: "#ecf4ef", ids: ["tag1-admin", "tag1-scan", "tag1-owner"] },
-  "securetag-v2": { tint: "#e8f5ef", ids: ["tag2-web", "tag2-alert", "tag2-chat"] },
-  caringyard: { tint: "#f3eefb", ids: ["cy-admin", "cy-home", "cy-booking"] },
-  "securetag-analytics": { tint: "#fdf3e4", ids: ["bi-securetag", "tag1-admin"] },
-  "threat-intel-modernisation": { tint: "#eef0f3", ids: ["ti-console", "ti-api"] },
+  "securetag-v1": { tint: "#eeeefb", ids: ["st-v1-reason", "st-v1-activate", "st-v1-waiting"], photos: [tagPhoto, stickerPhoto] },
+  "securetag-v2": { tint: "#eeeefb", photos: [stickerPhoto, tagPhoto], ids: ["st-dashboard", "st-owner-alert", "st-accept", "st-scan-reason", "st-contact-shared", "st-accident-alert", "st-lost-alert", "st-history", "st-tag", "st-landing"] },
+  caringyard: {
+    tint: "#e7f0e1",
+    ids: ["cy-home", "cy-booking", "cy-review", "cy-admin"],
+    phones: true,
+    photos: [gardenPhotos.lawn, gardenPhotos.sod, gardenPhotos.digging, gardenPhotos.flowers, gardenPhotos.mower],
+  },
+  "securetag-analytics": { tint: "#fdf3e4", ids: ["bi-securetag", "st-dashboard"] },
+  "threat-intel-modernisation": { tint: "#eef0f3", ids: ["ti-api", "ti-console"] },
   "apparel-sales-analytics": { tint: "#ebf0ff", ids: ["apparel-overview", "pipeline-runs"] },
   "chapter-analytics": { tint: "#e9f4fa", ids: ["chapters-overview"] },
   "ai-multimedia": { tint: "#fcedf2", ids: ["ai-vector", "ai-voice"] },
@@ -287,5 +384,5 @@ export const caseShots: Record<string, { tint: string; ids: ScreenId[] }> = {
 export const getShots = (slug: string) => {
   const entry = caseShots[slug];
   if (!entry) return null;
-  return { tint: entry.tint, shots: entry.ids.map((id) => shots[id]) };
+  return { ...entry, shots: entry.ids.map((id) => shots[id]) };
 };

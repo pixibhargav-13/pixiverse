@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Geist_Pixel, Hanken_Grotesk } from "next/font/google";
 import { company, site } from "@/lib/content";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -7,14 +7,9 @@ import { Loader } from "@/components/layout/Loader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const sans = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+const pixel = Geist_Pixel({ variable: "--font-geist-pixel", subsets: ["latin"], adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -52,21 +47,21 @@ const orgJsonLd = {
   name: site.name,
   url: site.url,
   email: site.email,
-  logo: `${site.url}/icon.svg`,
+  logo: `${site.url}/logo-mark.svg`,
   image: `${site.url}/opengraph-image`,
   description: site.description,
   foundingDate: String(company.founded),
   address: { "@type": "PostalAddress", addressLocality: "Gandhinagar", addressRegion: "Gujarat", addressCountry: "IN" },
   areaServed: ["Gandhinagar", "Ahmedabad", "India", "United States", "United Kingdom", "United Arab Emirates", "Germany", "Australia"],
   knowsAbout: ["Product engineering", "Mobile app development", "Java", "Spring Boot", "React", "Next.js", "Flutter", "Data engineering", "Power BI", "Snowflake", "AWS", "Azure", "AI integration"],
-  sameAs: [site.social.linkedin, site.social.github],
+  sameAs: [site.social.linkedin],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
+      className={`${sans.variable} ${geistMono.variable} ${pixel.variable} antialiased`}
     >
       <body className="min-h-dvh bg-paper text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />

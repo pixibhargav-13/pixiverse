@@ -2,14 +2,13 @@ export const site = {
   name: "Pixiverse Technology",
   short: "Pixiverse",
   url: "https://pixiverse.in",
-  email: "hello@pixiverse.in",
+  email: "contact@pixiverse.in",
   location: "Gandhinagar, Gujarat, India",
   year: 2026,
   description:
     "Pixiverse Technology is a product engineering partner. We design, build and run secure web platforms, mobile apps, data pipelines and AI features for teams that need software to hold up in production.",
   social: {
-    linkedin: "https://www.linkedin.com/",
-    github: "https://github.com/",
+    linkedin: "https://www.linkedin.com/company/pixiverse-tech/",
   },
 };
 
@@ -45,7 +44,7 @@ export const services: Service[] = [
     summary:
       "We take a product from idea to a running platform: discovery, architecture, design, build, launch and the support that follows.",
     intro:
-      "Most products fail in the gap between a good idea and a system that survives real users. We close that gap with a small senior team that owns architecture, delivery and quality together.",
+      "Most products fail in the gap between a good idea and a system that survives real users. We close that gap with a senior, experienced team that owns architecture, delivery and quality together.",
     capabilities: [
       { title: "Discovery and scoping", body: "Workshops, user journeys and a delivery plan with clear milestones, so the first release is the right size." },
       { title: "Architecture", body: "Modular services, clean domain boundaries and an API-first approach that keeps the product easy to extend." },
@@ -256,7 +255,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     highlights: ["Lost mode activates a tag on demand", "Private finder-to-owner contact", "Bulk tag generation in the admin portal", "Live at securetag.in"],
     stack: ["Java", "Spring Boot", "Next.js", "React 18", "Tailwind CSS", "Swagger", "AWS", "Figma"],
-    featured: true,
+    featured: false,
   },
   {
     slug: "securetag-v2",
@@ -293,34 +292,35 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "caringyard",
-    title: "CaringYard: booking and feedback for community care",
+    title: "CaringYard: booking trusted gardeners in a few taps",
     client: "CaringYard",
-    industry: "Community and care services",
-    industrySlug: "community-care",
+    industry: "Home and garden services",
+    industrySlug: "home-garden-services",
     services: ["backend-apis", "mobile-apps", "product-engineering"],
     year: "2023",
     visual: "caringyard",
     summary:
-      "The back end and apps for a community care platform: user management, service listings, bookings and feedback, built to be secure and to scale.",
+      "A marketplace that connects homeowners with local gardeners: lawn mowing, hedge trimming, planting and garden design, booked and paid for in an app, with before and after photos and ratings for every visit.",
     challenge:
-      "Families and care providers needed one place to find services, book them and leave feedback. The system had to keep personal data safe, handle many providers and stay quick as usage grew.",
+      "Finding a reliable gardener still runs on word of mouth and phone calls. Homeowners could not see prices, availability or reviews, and gardeners lost hours to back and forth and no-shows. CaringYard needed one place to list services, book visits, prove the work was done and keep quality high as more gardeners joined.",
     solution: [
-      "Designed REST APIs for user management, service listings, bookings and feedback in Spring Boot with Hibernate.",
-      "Secured every endpoint with JWT and role-based access for families, providers and admins.",
-      "Packaged services in Docker and deployed them on AWS.",
-      "Delivered a React web app and a Flutter mobile app on the same APIs.",
+      "Designed REST APIs in Spring Boot and Hibernate for homeowners, gardeners, service listings, bookings, photos and reviews.",
+      "Priced jobs by service and lawn size with add-ons, and showed real availability so booking takes a day, a time and a confirmation.",
+      "Let gardeners upload before and after photos at the end of each visit, followed by a rating and one-tap rebooking for the homeowner.",
+      "Secured every endpoint with JWT and role-based access for homeowners, gardeners and the operations team, packaged in Docker on AWS.",
+      "Delivered a Flutter app for homeowners and gardeners and a React console for operations on the same APIs.",
     ],
     architecture: [
-      { label: "Apps", items: ["React web app", "Flutter mobile app"] },
-      { label: "Back end", items: ["Spring Boot", "Hibernate", "JWT", "REST"] },
+      { label: "Apps", items: ["Flutter homeowner app", "Flutter gardener app", "React operations console"] },
+      { label: "Back end", items: ["Spring Boot", "Hibernate", "JWT", "REST", "Photo storage"] },
       { label: "Platform", items: ["MySQL", "Docker", "AWS"] },
     ],
     results: [
-      { value: "4", label: "Core domains: users, services, bookings, feedback" },
-      { value: "2", label: "Clients on one API: web and mobile" },
-      { value: "JWT", label: "Role-based access on every endpoint" },
+      { value: "6", label: "Garden services bookable in the app" },
+      { value: "3", label: "Apps on one API: homeowner, gardener, operations" },
+      { value: "Every visit", label: "Closed with before and after photos and a rating" },
     ],
-    highlights: ["Provider listings with availability", "Booking lifecycle and reminders", "Ratings and feedback", "Admin moderation"],
+    highlights: ["Lawn mowing, hedges, planting, design, clean-up and irrigation", "Prices by lawn size with add-ons", "Before and after photos for every job", "Ratings and one-tap rebooking"],
     stack: ["Spring Boot", "Hibernate", "MySQL", "JWT", "AWS", "Docker", "React", "Flutter"],
     featured: true,
   },
@@ -357,22 +357,22 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "threat-intel-modernisation",
-    title: "Modernising a cyber threat intelligence platform",
-    client: "Cyber threat intelligence provider",
+    title: "Intel 471: modernising a cyber threat intelligence platform",
+    client: "Intel 471",
     industry: "Cybersecurity",
     industrySlug: "cybersecurity",
     services: ["backend-apis", "cloud-devops"],
     year: "2023",
     visual: "security",
     summary:
-      "Refactored a threat intelligence platform to remove direct database dependencies, move to REST APIs and raise test coverage.",
+      "For Intel 471, a cyber threat intelligence company, we moved parts of the platform off direct database access and behind secure REST APIs, and raised test coverage along the way.",
     challenge:
-      "Parts of the platform talked straight to shared databases, which made changes risky and slow. The goal was to move those interactions behind APIs without disrupting analysts who used the product every day.",
+      "Parts of the platform talked straight to shared databases, which made every change risky and slow. The goal was to move those interactions behind APIs without disrupting the analysts and customers who rely on the product every day.",
     solution: [
       "Mapped every direct database call and replaced each with a versioned REST endpoint in Spring Boot.",
       "Secured the new APIs with Spring Security and documented them with Swagger.",
       "Raised automated test coverage around the refactored paths before switching traffic.",
-      "Monitored the rollout in Kibana and provided support after release.",
+      "Monitored the rollout in Kibana and supported the team after release.",
     ],
     architecture: [
       { label: "Before", items: ["Shared database access", "Tight coupling", "Low test coverage"] },
@@ -384,8 +384,9 @@ export const caseStudies: CaseStudy[] = [
       { value: "Up", label: "Automated test coverage on changed paths" },
       { value: "0", label: "Planned downtime for analysts" },
     ],
-    highlights: ["Strangler-style migration", "Security reviewed endpoints", "Observability during rollout"],
+    highlights: ["Strangler-style migration", "Security-reviewed endpoints", "Observability during rollout"],
     stack: ["Java", "Spring Boot", "Spring Security", "Swagger", "Kibana"],
+    featured: true,
   },
   {
     slug: "apparel-sales-analytics",
@@ -506,11 +507,11 @@ export const industries: Industry[] = [
     needs: ["QR and tag generation", "Real-time owner alerts", "Consent-based contact sharing", "Sales and inventory analytics"],
   },
   {
-    slug: "community-care",
-    name: "Community and care services",
-    summary: "Bookings, listings and feedback that families trust.",
-    body: "Care platforms connect families, providers and administrators. We build secure booking, listing and feedback systems for web and mobile.",
-    needs: ["Provider listings", "Booking workflows", "Ratings and feedback", "Secure personal data"],
+    slug: "home-garden-services",
+    name: "Home and garden services",
+    summary: "Marketplaces that book trusted local pros.",
+    body: "Gardeners, cleaners and repair pros win work on trust. We build booking apps, provider listings, job photos and ratings that make that trust visible, on web and mobile.",
+    needs: ["Provider listings and pricing", "Booking and scheduling", "Job photos and ratings", "Apps for customers and providers"],
   },
   {
     slug: "retail",
@@ -529,11 +530,51 @@ export const industries: Industry[] = [
 ];
 
 export const process = [
-  { index: "01", title: "Discover", body: "We learn the business, the users and the constraints, then agree on what the first release must prove.", time: "1 to 2 weeks" },
-  { index: "02", title: "Design", body: "Flows, architecture and a clickable prototype, reviewed with you before code is written.", time: "2 to 3 weeks" },
-  { index: "03", title: "Build", body: "Two-week sprints with a working demo at the end of each one, tested and documented as we go.", time: "Sprint by sprint" },
-  { index: "04", title: "Launch", body: "Load testing, security checks, staged rollout and monitoring from the first hour.", time: "1 week" },
-  { index: "05", title: "Support", body: "We stay on to fix, improve and scale, or hand over cleanly to your own team.", time: "Ongoing" },
+  {
+    index: "01",
+    title: "Discover",
+    body: "We learn the business, the users and the constraints, then agree on what the first release must prove.",
+    time: "1 to 2 weeks",
+    deliverables: ["Workshop notes and user goals", "Scope and first-release plan", "Fixed or monthly estimate"],
+    team: "Lead engineer, product designer",
+    you: "Two or three workshops and access to the people who know the problem.",
+  },
+  {
+    index: "02",
+    title: "Design",
+    body: "Flows, architecture and a clickable prototype, reviewed with you before code is written.",
+    time: "2 to 3 weeks",
+    deliverables: ["User flows and wireframes", "Clickable Figma prototype", "Architecture and data model"],
+    team: "Designer, architect, lead engineer",
+    you: "Weekly reviews and quick feedback on the prototype.",
+  },
+  {
+    index: "03",
+    title: "Build",
+    body: "Two-week sprints with a working demo at the end of each one, tested and documented as we go.",
+    time: "Sprint by sprint",
+    deliverables: ["Demo on a staging link every sprint", "Automated tests and code review", "Code in your repository from day one"],
+    team: "Engineers, QA, lead engineer",
+    you: "A demo every two weeks and a say in what comes next.",
+  },
+  {
+    index: "04",
+    title: "Launch",
+    body: "Load testing, security checks, staged rollout and monitoring from the first hour.",
+    time: "1 week",
+    deliverables: ["Load and security test results", "Staged rollout plan", "Monitoring and alerting live"],
+    team: "DevOps, lead engineer, QA",
+    you: "Final sign-off and a launch date that suits your users.",
+  },
+  {
+    index: "05",
+    title: "Support",
+    body: "We stay on to fix, improve and scale, or hand over cleanly to your own team.",
+    time: "Ongoing",
+    deliverables: ["Agreed response times", "Monthly health report", "Roadmap for the next release"],
+    team: "A named engineer who knows your system",
+    you: "Tell us what users need next. We handle the rest.",
+  },
 ];
 
 export const stats = [
@@ -647,7 +688,7 @@ export const bigStats = [
 /** Anonymised client descriptors for the trust strip. PLACEHOLDER: swap for approved logos. */
 export const clientTypes = [
   "Clinical research technology company",
-  "Cyber threat intelligence provider",
+  "Intel 471",
   "Apparel manufacturer and wholesaler",
   "Community care platform",
   "Global enterprise software vendor",

@@ -50,7 +50,7 @@ export function StaggerItem({ children, className }: { children: React.ReactNode
   );
 }
 
-/** Headline that rises word by word. `em` is rendered in the italic serif accent. */
+/** Headline that rises word by word. `em` is rendered in the pixel accent face. */
 export function WordReveal({
   text,
   em,

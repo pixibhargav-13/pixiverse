@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getShots } from "@/lib/screens";
 import { cn } from "@/lib/utils";
 import { Screen } from "./Screen";
@@ -9,11 +10,36 @@ import { Screen } from "./Screen";
 export function Showcase({ slug, variant = "hero", className }: { slug: string; variant?: "hero" | "card"; className?: string }) {
   const data = getShots(slug);
   if (!data) return null;
-  const { tint, shots } = data;
+  const { tint, shots, phones, photos } = data;
   const main = shots.find((s) => s.device === "desktop") ?? shots[0];
   const phone = shots.find((s) => s.device === "phone");
   const second = !phone ? shots.find((s) => s.device === "desktop" && s.id !== main.id) : undefined;
   const hero = variant === "hero";
+
+  if (phones || !shots.some((s) => s.device === "desktop")) {
+    const [a, b, c] = shots.filter((s) => s.device === "phone");
+    const photo = photos?.[0];
+    return (
+      <div className={cn("relative h-full w-full overflow-hidden", className)} style={{ background: tint }}>
+        {photo ? (
+          <>
+            <Image src={photo.src} alt="" fill sizes="(min-width: 1024px) 1200px, 100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-black/20 to-black/45" />
+          </>
+        ) : (
+          <>
+            <div className="absolute inset-0 dot-bg opacity-70" />
+            <div className="absolute -top-1/3 left-1/4 h-[80%] w-[60%] rounded-full bg-white/60 blur-3xl" />
+          </>
+        )}
+        <div className={cn("absolute inset-x-0 flex justify-center gap-[3%]", hero ? "top-[8%]" : "top-[12%]")}>
+          {b && <Screen shot={b} className={cn("mt-[6%]", hero ? "w-[20%]" : "w-[27%]")} />}
+          <Screen shot={a} className={hero ? "w-[22%]" : "w-[30%]"} />
+          {c && <Screen shot={c} className={cn("mt-[6%]", hero ? "w-[20%]" : "w-[27%]")} />}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={cn("relative h-full w-full overflow-hidden", className)} style={{ background: tint }}>
